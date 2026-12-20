@@ -1,6 +1,6 @@
 # k-etl-watermark
 
-K0749 · 事件时间水位 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0749 · 事件时间水位 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 事件时间水位线推进器，按 max_seen - max_ooo 计算候选水位，严格保证水位单调不回退，非法乱序上限拒绝。
 
@@ -11,7 +11,7 @@ K0749 · 事件时间水位 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_watermark;`：
 
 ```sh
-k add kense-labs/k-etl-watermark --version "^0.1.0"
+k add kense-labs/k-etl-watermark --version "^0.1.1"
 k lock
 k audit
 ```

@@ -3,6 +3,6 @@
   "domain": "当前水位 0..3、乱序容忍 0..2 与新事件时间 -1..5 共 42 组水位推进。",
   "mutant": [
     "    if cand > wm.current {",
-    "    if cand != wm.current {"
+    "    if cand >= wm.current {"
   ]
 }

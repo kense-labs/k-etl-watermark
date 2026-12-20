@@ -1,0 +1,8 @@
+{
+  "scope": "事件时间水位线推进器，按 max_seen - max_ooo 计算候选水位，严格保证水位单调不回退，非法乱序上限拒绝。",
+  "domain": "当前水位 0..3、乱序容忍 0..2 与新事件时间 -1..5 共 42 组水位推进。",
+  "mutant": [
+    "    if cand > wm.current {",
+    "    if cand != wm.current {"
+  ]
+}

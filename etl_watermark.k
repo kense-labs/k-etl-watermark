@@ -1,7 +1,7 @@
 namespace etl_watermark;
 
 import std;
-import .internal.core;
+import .internal.etl_watermark_core;
 
 struct Watermark {
     current:  i64 = 0,
@@ -25,7 +25,7 @@ fn advance_mark(wm: Watermark&, event_ts: i64) -> MarkReply {
     if event_ts < 0 || wm.max_ooo < 0 {
         return MarkReply { ok: false, rc: 1, advanced: false, watermark: wm.current };
     }
-    wm.max_seen = core::max_i64(wm.max_seen, event_ts);
+    wm.max_seen = etl_watermark_core::max_i64(wm.max_seen, event_ts);
     let cand = wm.max_seen - wm.max_ooo;
     if cand > wm.current {
         wm.current = cand;

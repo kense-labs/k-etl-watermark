@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_watermark_core;
 
 import std;
 

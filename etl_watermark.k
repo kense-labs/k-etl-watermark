@@ -16,12 +16,12 @@ struct MarkReply {
     watermark: i64  = 0,
 }
 
-fn watermark_diagnostic(rc: i64) -> const u8[:] {
+inline fn watermark_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "negative event timestamp or out-of-order bound";
 }
 
-fn advance_mark(wm: Watermark&, event_ts: i64) -> MarkReply {
+inline fn advance_mark(wm: Watermark&, event_ts: i64) -> MarkReply {
     if event_ts < 0 || wm.max_ooo < 0 {
         return MarkReply { ok: false, rc: 1, advanced: false, watermark: wm.current };
     }
